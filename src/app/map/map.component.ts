@@ -1,15 +1,22 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
+import {Map} from './Map/map';
 
 @Component({
-  selector: 'app-map',
-  templateUrl: './map.component.html',
-  styleUrls: ['./map.component.css']
+    selector: 'app-map',
+    templateUrl: './map.component.html',
+    styleUrls: ['./map.component.css']
 })
 export class MapComponent implements OnInit {
+    maps: Map[];
 
-  constructor() { }
+    /**
+     * Displays all the player can see that happens on the map
+     */
+    constructor() {
+        this.maps = [];
+    }
 
-  ngOnInit() {
-  }
-
+    ngOnInit() {
+        this.maps.push(new Map());
+    }
 }

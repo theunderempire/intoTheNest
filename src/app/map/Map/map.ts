@@ -1,33 +1,55 @@
+import {MapFactory} from './map-factory';
 import {Room} from './Room/room';
+import {RoomFactory} from './Room/room-factory';
 import {Coordinate} from './Tile/Coordinate/coordinate';
+import {Tile} from './Tile/tile';
 
 export class Map {
     /**
-     * The minimum number of rooms a map can have
+     * The width and height of each map
      */
-    private minRooms: number;
+    dimension: number;
 
     /**
-     * The maximum number of rooms a map can have
+     * The tiles for the map
      */
-    private maxRooms: number;
+    tiles: Tile[];
 
     /**
      * The rooms in the map
      */
     rooms: Room[];
 
-    constructor() {
-        this.minRooms = 2;
-        this.maxRooms = 5;
+    /**
+     * The depth of the current Map
+     */
+    zLevel: number;
 
-        this.createRooms();
+    /**
+     * A single Map
+     * @param {number} zLevel
+     */
+    constructor(zLevel: number) {
+        this.dimension = 40;
+        this.tiles = [];
+        this.rooms = [];
+        this.zLevel = zLevel;
+
+        // this.printMap();
     }
 
     /**
-     * Generates all the rooms for the Map
+     * Prints the current map
+     * @TODO: Remove this when screen is working
      */
-    createRooms() {
-        const room = new Room(new Coordinate(0, 0, 0), 10, 5)
+    printMap() {
+        for (let y = 0; y < this.dimension; y++) {
+
+            let row = '';
+            for (let x = 0; x < this.dimension; x++) {
+                row += this.tiles[y][x].getIcon() + ' ';
+            }
+            console.log(row);
+        }
     }
 }

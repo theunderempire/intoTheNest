@@ -11,12 +11,12 @@ export class Tile {
 
     /**
      * A single location on the map and its contents and type
-     * @param {Coordinate} _location
-     * @param {TileType} _type
+     * @param {Coordinate} location
+     * @param {TileType} type
      */
-    constructor(public _location: Coordinate, _type: TileType) {
-        this.location = _location;
-        this.type = _type;
+    constructor(location: Coordinate, type: TileType) {
+        this.location = location;
+        this.type = type;
         this.furniture = null;
         this.items = [];
     }

@@ -1,17 +1,17 @@
-import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import {BrowserModule} from '@angular/platform-browser';
+import {NgModule} from '@angular/core';
 
 
-import { AppComponent } from './app.component';
-import { MapComponent } from './map/map.component';
-import { MessageBoxComponent } from './message-box/message-box.component';
-import { CommandInputComponent } from './command-input/command-input.component';
+import {AppComponent} from './app.component';
+import {DungeonComponent} from './map/dungeon.component';
+import {MessageBoxComponent} from './message-box/message-box.component';
+import {CommandInputComponent} from './command-input/command-input.component';
 
 
 @NgModule({
   declarations: [
     AppComponent,
-    MapComponent,
+    DungeonComponent,
     MessageBoxComponent,
     CommandInputComponent
   ],
@@ -21,4 +21,4 @@ import { CommandInputComponent } from './command-input/command-input.component';
   providers: [],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {}

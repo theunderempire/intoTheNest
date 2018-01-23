@@ -1,0 +1,161 @@
+import {Coordinate} from '../Tile/Coordinate/coordinate';
+import {Door} from '../Tile/Objects/Furniture/door';
+import {Tile} from '../Tile/tile';
+import {TileType} from '../Tile/tile-type.enum';
+import {UtilitiesService} from '../utilities.service';
+import {Room} from './room';
+
+export class RoomFactory {
+    /**
+     * The Room currently being built
+     */
+    room: Room;
+
+    /**
+     * The minimum dimension a room may have
+     */
+    minDimension: number;
+
+    /**
+     * The maximum dimension a room may have
+     */
+    maxDimension: number;
+
+    /**
+     * A single Room
+     */
+    constructor() {
+        this.minDimension = 5;
+        this.maxDimension = 15;
+    }
+
+    /**
+     * Creates a new Room
+     * @param {Coordinate} location
+     * @return {Room}
+     */
+    createRoom(location: Coordinate) {
+        this.room = new Room(location);
+        this.setDimensions();
+        this.buildTiles();
+
+        return this.room;
+    }
+
+    /**
+     * Randomly sets the dimensions of the new room
+     */
+    setDimensions() {
+        this.room.width = UtilitiesService.generateRandomNumber(this.minDimension, this.maxDimension);
+        this.room.height = UtilitiesService.generateRandomNumber(this.minDimension, this.maxDimension);
+    }
+
+    /**
+     * Builds the room tiles
+     */
+    buildTiles() {
+        this.generateBlankRoom();
+        this.setWalls();
+        this.setDoor();
+    }
+
+    /**
+     * Sets all the tiles to blank FLOOR tiles
+     */
+    generateBlankRoom() {
+        let row;
+
+        for (let i =  0; i < this.room.height; i++) {
+
+            row = [];
+            for (let j = 0; j < this.room.width; j++) {
+                row.push(new Tile(
+                    new Coordinate(
+                        this.room.location.x + j,
+                        this.room.location.y + i,
+                        this.room.location.z
+                    ),
+                    TileType.FLOOR
+                ));
+            }
+            this.room.tiles.push(row);
+        }
+    }
+
+    /**
+     * Sets the walls of the room
+     */
+    setWalls() {
+        const wallMaxHeight = this.room.height - 2;
+        const wallMaxWidth = this.room.width - 2;
+
+        this.setHorizontalWall(1, wallMaxWidth, 1);
+        this.setHorizontalWall(1, wallMaxWidth, wallMaxHeight);
+        this.setVerticalWall(2, wallMaxHeight - 1, wallMaxWidth);
+        this.setVerticalWall(2, wallMaxHeight - 1, 1);
+    }
+
+    /**
+     * Creates a horizontal wall in the room tiles
+     * @param xStart
+     * @param xEnd
+     * @param y
+     */
+    setHorizontalWall(xStart, xEnd, y) {
+        for (let x = xStart; x <= xEnd; x++) {
+            this.room.tiles[y][x].type = TileType.WALL;
+            this.room.walls.push(this.room.tiles[y][x]);
+        }
+    }
+
+    /**
+     * Creates a vertical wall in the room tiles
+     * @param yStart
+     * @param yEnd
+     * @param x
+     */
+    setVerticalWall(yStart, yEnd, x) {
+        for (let y = yStart; y <= yEnd; y++) {
+            this.room.tiles[y][x].type = TileType.WALL;
+            this.room.walls.push(this.room.tiles[y][x]);
+        }
+    }
+
+    /**
+     * Puts a door in one of the non-corner wall tiles
+     */
+    setDoor() {
+        let randomDoorTile = this.getRandomWallTile();
+
+        while(this.isCornerTile(randomDoorTile)) {
+            randomDoorTile = this.getRandomWallTile();
+        }
+
+        randomDoorTile.type = TileType.FLOOR;
+        randomDoorTile.setFurniture(new Door());
+    }
+
+    /**
+     * Returns true if the passed tile is in the corner of the wall
+     * @param {Tile} tile
+     * @return {boolean}
+     */
+    isCornerTile(tile: Tile) {
+        const location = tile.location;
+        const maxX = this.room.width - 2;
+        const maxY = this.room.height - 2;
+
+        return location.x === 1 && location.y === 1
+            || location.x === 1 && location.y === maxY
+            || location.x === maxX && location.y === 1
+            || location.x === maxX && location.y === maxY;
+    }
+
+    /**
+     * Returns a random wall Tile
+     * @return {Tile}
+     */
+    getRandomWallTile() {
+        return this.room.walls[UtilitiesService.generateRandomNumber(0, this.room.walls.length - 1)];
+    }
+}

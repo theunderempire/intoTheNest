@@ -5,7 +5,7 @@ import {MapFactory} from './Map/map-factory';
 @Component({
     selector: 'app-dungeon',
     templateUrl: './dungeon.component.html',
-    styleUrls: ['./dungeon.component.css']
+    styleUrls: ['./dungeon.component.scss']
 })
 export class DungeonComponent implements OnInit {
     /**
@@ -19,6 +19,11 @@ export class DungeonComponent implements OnInit {
     maps: Map[];
 
     /**
+     * The index of the current Map
+     */
+    currentIndex: number;
+
+    /**
      * Displays all the player can see that happens on the map
      */
     constructor() {
@@ -28,5 +33,6 @@ export class DungeonComponent implements OnInit {
 
     ngOnInit() {
         this.maps.push(this.mapFactory.createMap(0));
+        this.currentIndex = 0;
     }
 }

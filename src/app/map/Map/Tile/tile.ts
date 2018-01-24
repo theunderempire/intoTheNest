@@ -8,6 +8,7 @@ export class Tile {
     furniture: Furniture;
     location: Coordinate;
     type: TileType;
+    previous: Tile;
 
     /**
      * A single location on the map and its contents and type
@@ -19,6 +20,7 @@ export class Tile {
         this.type = type;
         this.furniture = null;
         this.items = [];
+        this.previous = null;
     }
 
     /**
@@ -44,6 +46,7 @@ export class Tile {
     setFurniture(furniture: Furniture) {
         if (!this.furniture) {
             this.furniture = furniture;
+            this.furniture.location = this.location;
         }
     }
 

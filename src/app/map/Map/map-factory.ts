@@ -52,6 +52,8 @@ export class MapFactory {
         this.map.dimension = this.dimension;
         this.generateBlankMap();
         this.createRooms();
+        this.createHallways();
+        this.fillBlankPerimeters();
 
         this.map.printMap();
         return this.map;
@@ -141,6 +143,80 @@ export class MapFactory {
             for (let x = 0; x < room.width; x++) {
                 this.map.tiles[room.location.y + y][room.location.x + x] = room.tiles[y][x];
             }
+        }
+    }
+
+    /**
+     * Creates all the hallways for the map
+     */
+    createHallways() {
+        const paths = [];
+        let start, end;
+        let otherRooms;
+        let otherDoors;
+
+        for (let room of this.map.rooms) {
+
+            otherRooms = this.map.rooms.filter(selRoom => {
+                return selRoom !== room;
+            });
+
+            otherDoors = [];
+            for (let otherRoom of otherRooms) {
+                otherDoors = otherDoors.concat(otherRoom.doors);
+            }
+
+            for (let door of room.doors) {
+                let randomDoor = otherDoors[UtilitiesService.generateRandomNumber(0, otherDoors.length - 1)];
+                let startLocation = door.location;
+                let endLocation = randomDoor.location;
+                start = this.map.tiles[startLocation.y][startLocation.x];
+                end = this.map.tiles[endLocation.y][endLocation.x];
+                paths.push(UtilitiesService.findPath(start, end, this.map));
+                otherDoors.splice(otherDoors.indexOf(randomDoor), 1);
+            }
+        }
+
+        for (let path of paths) {
+            this.createHallway(path);
+        }
+    }
+
+    /**
+     * Builds a hallway from one point to another
+     * @param {Tile[]} path
+     */
+    createHallway(path: Tile[]) {
+        let adjacentTiles;
+        for (let tile of path) {
+            tile.type = TileType.FLOOR;
+            adjacentTiles = this.map.getAdjacentTiles(tile, true);
+            for (let adjacentTile of adjacentTiles) {
+                if (adjacentTile.type === TileType.BLANK) {
+                    adjacentTile.type = TileType.WALL;
+                }
+            }
+        }
+    }
+
+    /**
+     * Gets all the BLANK Tiles next to perimeter Tiles and makes them WALLs
+     */
+    fillBlankPerimeters() {
+        let perimeterTiles = [];
+
+        for (let room of this.map.rooms) {
+            for (let tile of room.perimeter) {
+                perimeterTiles = perimeterTiles.concat(
+                    this.map.getAdjacentTiles(tile, true).filter(tile => {
+                        return tile.type === TileType.BLANK;
+                    })
+                );
+            }
+        }
+
+        for (let tile of perimeterTiles) {
+            tile.type = TileType.WALL;
         }
     }
 }

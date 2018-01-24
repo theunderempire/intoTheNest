@@ -81,6 +81,7 @@ export class RoomFactory {
         this.generateBlankRoom();
         this.setWalls();
         this.setDoors();
+        this.indexTiles();
     }
 
     /**
@@ -173,6 +174,7 @@ export class RoomFactory {
         if (attemptCount <= 500) {
             randomDoorTile.type = TileType.FLOOR;
             randomDoorTile.setFurniture(new Door());
+            this.room.doors.push(randomDoorTile);
         }
     }
 
@@ -227,5 +229,41 @@ export class RoomFactory {
      */
     getRandomWallTile() {
         return this.room.walls[UtilitiesService.generateRandomNumber(0, this.room.walls.length - 1)];
+    }
+
+    /**
+     * Sets the perimeter and interior tile arrays for the room for quick referencing and searching
+     */
+    indexTiles() {
+        this.setPerimeterTiles();
+        this.setInteriorTiles();
+    }
+
+    /**
+     * Sets all interior tiles of a room
+     */
+    setInteriorTiles() {
+        for (let i = 2; i < this.room.height - 2; i++) {
+            for (let j = 2; j < this.room.width - 2; j++) {
+                this.room.interior.push(this.room.tiles[i][j]);
+            }
+        }
+    }
+
+    /**
+     * Sets all perimeter tiles of a room
+     */
+    setPerimeterTiles() {
+        let i;
+
+        for (i = 0; i < this.room.width; i++) {
+            this.room.perimeter.push(this.room.tiles[0][i]);
+            this.room.perimeter.push(this.room.tiles[this.room.height - 1][i]);
+        }
+
+        for (i = 1; i < this.room.height - 1; i++) {
+            this.room.perimeter.push(this.room.tiles[i][0]);
+            this.room.perimeter.push(this.room.tiles[i][this.room.width - 1]);
+        }
     }
 }

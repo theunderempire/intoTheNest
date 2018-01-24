@@ -1,6 +1,12 @@
+import {Coordinate} from '../../Coordinate/coordinate';
 import {FurnitureType} from './furniture-type.enum';
 
 export class Furniture {
+    /**
+     * The location the furniture is installed in
+     */
+    location: Coordinate;
+
     /**
      * If a creature can walk on the tile this furniture occupies
      */

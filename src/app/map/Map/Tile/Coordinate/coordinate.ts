@@ -28,4 +28,13 @@ export class Coordinate {
     add2D(coordinate: Coordinate) {
         return new Coordinate(this.x + coordinate.x, this.y + coordinate.y, this.z);
     }
+
+    /**
+     * Returns true if the coordinates are the same
+     * @param {Coordinate} coordinate
+     * @return {boolean}
+     */
+    equals(coordinate: Coordinate) {
+        return this.x === coordinate.x && this.y === coordinate.y && this.z === coordinate.z;
+    }
 }

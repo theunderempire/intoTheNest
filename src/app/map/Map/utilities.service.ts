@@ -1,5 +1,8 @@
 import { Injectable } from '@angular/core';
+import {Map} from './map';
+import {Pathfinder} from './Pathfinder/pathfinder';
 import {Coordinate} from './Tile/Coordinate/coordinate';
+import {Tile} from './Tile/tile';
 
 @Injectable()
 export class UtilitiesService {
@@ -7,7 +10,7 @@ export class UtilitiesService {
     /**
      * Static Class with generic utilities used throughout
      */
-    constructor() { }
+    constructor() {}
 
     /**
      * Returns a random integer between min and max
@@ -32,5 +35,15 @@ export class UtilitiesService {
             this.generateRandomNumber(0, yDimension - 1),
             z
         );
+    }
+
+    /**
+     * Finds a path between two tiles
+     * @param {Tile} tile1
+     * @param {Tile} tile2
+     * @param {Map} map
+     */
+    static findPath(tile1: Tile, tile2: Tile, map: Map) {
+        return new Pathfinder().findPath(tile1, tile2, map);
     }
 }

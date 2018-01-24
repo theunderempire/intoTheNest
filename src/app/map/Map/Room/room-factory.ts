@@ -1,5 +1,6 @@
 import {Coordinate} from '../Tile/Coordinate/coordinate';
 import {Door} from '../Tile/Objects/Furniture/door';
+import {FurnitureType} from '../Tile/Objects/Furniture/furniture-type.enum';
 import {Tile} from '../Tile/tile';
 import {TileType} from '../Tile/tile-type.enum';
 import {UtilitiesService} from '../utilities.service';
@@ -22,11 +23,34 @@ export class RoomFactory {
     maxDimension: number;
 
     /**
+     * The minimum number of doors per room
+     */
+    minDoors: number;
+
+    /**
+     * The maximum number of doors per room
+     */
+    maxDoors: number;
+
+    /**
+     * Returns true if the passed tile is a door
+     * @param {Tile} tile
+     * @return {boolean}
+     */
+    static isDoor(tile: Tile) {
+        return tile.furniture ?
+            tile.furniture.type === FurnitureType.DOOR_CLOSED || tile.furniture.type === FurnitureType.DOOR_OPEN :
+            false;
+    }
+
+    /**
      * A single Room
      */
     constructor() {
         this.minDimension = 5;
         this.maxDimension = 15;
+        this.minDoors = 1;
+        this.maxDoors = 4;
     }
 
     /**
@@ -56,7 +80,7 @@ export class RoomFactory {
     buildTiles() {
         this.generateBlankRoom();
         this.setWalls();
-        this.setDoor();
+        this.setDoors();
     }
 
     /**
@@ -122,17 +146,63 @@ export class RoomFactory {
     }
 
     /**
+     * Picks a random number of doors to set in the room and sets them
+     */
+    setDoors() {
+        const numDoors = UtilitiesService.generateRandomNumber(this.minDoors, this.maxDoors);
+
+        for (let i = 0; i < numDoors; i++) {
+            this.setDoor();
+        }
+    }
+
+    /**
      * Puts a door in one of the non-corner wall tiles
      */
     setDoor() {
         let randomDoorTile = this.getRandomWallTile();
+        let attemptCount = 0;
 
-        while(this.isCornerTile(randomDoorTile)) {
+        while((this.isCornerTile(randomDoorTile) ||
+                RoomFactory.isDoor(randomDoorTile) ||
+                this.isDoorAdjacent(randomDoorTile)) && attemptCount < 500) {
             randomDoorTile = this.getRandomWallTile();
+            attemptCount++;
         }
 
-        randomDoorTile.type = TileType.FLOOR;
-        randomDoorTile.setFurniture(new Door());
+        if (attemptCount <= 500) {
+            randomDoorTile.type = TileType.FLOOR;
+            randomDoorTile.setFurniture(new Door());
+        }
+    }
+
+    /**
+     * Returns true if the passed tile is adjacent to a Door
+     * @param {Tile} tile
+     * @return {boolean}
+     */
+    isDoorAdjacent(tile: Tile) {
+        let doorAdjacent: boolean = false;
+        
+        const localLocation = tile.location.subtract2D(this.room.location);
+
+        if (localLocation.x - 1 >= 0) {
+            doorAdjacent = RoomFactory.isDoor(this.room.tiles[localLocation.y][localLocation.x - 1]);
+        }
+
+        if (localLocation.x + 1 <= this.room.width - 1) {
+            doorAdjacent = RoomFactory.isDoor(this.room.tiles[localLocation.y][localLocation.x + 1]) || doorAdjacent;
+        }
+
+        if (localLocation.y - 1 >= 0) {
+            doorAdjacent = RoomFactory.isDoor(this.room.tiles[localLocation.y - 1][localLocation.x]) || doorAdjacent;
+        }
+
+        if (localLocation.y + 1 <= this.room.height - 1) {
+            doorAdjacent = RoomFactory.isDoor(this.room.tiles[localLocation.y + 1][localLocation.x]) || doorAdjacent;
+        }
+
+        return doorAdjacent;
     }
 
     /**
@@ -141,7 +211,7 @@ export class RoomFactory {
      * @return {boolean}
      */
     isCornerTile(tile: Tile) {
-        const location = tile.location;
+        const location = tile.location.subtract2D(this.room.location);
         const maxX = this.room.width - 2;
         const maxY = this.room.height - 2;
 

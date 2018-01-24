@@ -10,4 +10,22 @@ export class Coordinate {
         public y: number,
         public z: number
     ) {}
+
+    /**
+     * Subtracts another Coordinate from this one, keeping this z value
+     * @param {Coordinate} coordinate
+     * @return {Coordinate}
+     */
+    subtract2D(coordinate: Coordinate) {
+        return new Coordinate(this.x - coordinate.x, this.y - coordinate.y, this.z)
+    }
+
+    /**
+     * Adds another coordinate to this one, keeping this z value
+     * @param {Coordinate} coordinate
+     * @return {Coordinate}
+     */
+    add2D(coordinate: Coordinate) {
+        return new Coordinate(this.x + coordinate.x, this.y + coordinate.y, this.z);
+    }
 }

@@ -1,3 +1,5 @@
+import {FurnitureType} from './furniture-type.enum';
+
 export class Furniture {
     /**
      * If a creature can walk on the tile this furniture occupies
@@ -15,9 +17,19 @@ export class Furniture {
     isInspectable: boolean;
 
     /**
+     * The type of furniture this is
+     */
+    type: FurnitureType;
+
+    /**
      * A generic piece of furniture on the map
      */
-    constructor() {}
+    constructor() {
+        this.type = FurnitureType.FURNITURE;
+        this.isPassable = true;
+        this.canInteract = true;
+        this.isInspectable = true;
+    }
 
     /**
      * Returns the icon for this piece of Furniture

@@ -1,4 +1,5 @@
 import {Coordinate} from '../Tile/Coordinate/coordinate';
+import {Door} from '../Tile/Objects/Furniture/door';
 import {Tile} from '../Tile/tile';
 
 export class Room {
@@ -10,6 +11,7 @@ export class Room {
     width: number;
     tiles: Tile[];
     walls: Tile[];
+    doors: Door[];
 
     /**
      * A single Room

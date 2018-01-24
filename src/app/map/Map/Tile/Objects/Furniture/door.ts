@@ -10,6 +10,7 @@ export class Door extends Furniture {
         this.canInteract = true;
         this.isPassable = false;
         this.isInspectable = true;
+        this.type = FurnitureType.DOOR_CLOSED;
     }
 
     /**
@@ -17,6 +18,7 @@ export class Door extends Furniture {
      */
     toggleDoorOpen() {
         this.isPassable = !this.isPassable;
+        this.type = this.getIcon();
     }
 
     /**

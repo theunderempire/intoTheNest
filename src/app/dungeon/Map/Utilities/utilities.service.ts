@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import {Map} from './map';
-import {Pathfinder} from './Pathfinder/pathfinder';
-import {Coordinate} from './Tile/Coordinate/coordinate';
-import {Tile} from './Tile/tile';
+import {Map} from '../map';
+import {Pathfinder} from '../Pathfinder/pathfinder';
+import {Coordinate} from '../Tile/Coordinate/coordinate';
+import {Tile} from '../Tile/tile';
 
 @Injectable()
 export class UtilitiesService {

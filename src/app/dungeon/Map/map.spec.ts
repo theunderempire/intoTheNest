@@ -1,4 +1,3 @@
-import {async, TestBed} from '@angular/core/testing';
 import {Map} from './map';
 import {Room} from './Room/room';
 import {Coordinate} from './Tile/Coordinate/coordinate';
@@ -6,7 +5,7 @@ import {Tile} from './Tile/tile';
 import {TileType} from './Tile/tile-type';
 import createSpyObj = jasmine.createSpyObj;
 
-fdescribe('Map', () => {
+describe('Map', () => {
     let component: Map;
 
     const tiles = [];
@@ -19,14 +18,6 @@ fdescribe('Map', () => {
         }
         tiles.push(row);
     }
-
-    beforeEach(async(() => {
-        TestBed.configureTestingModule({
-            declarations: [],
-            providers: []
-        })
-            .compileComponents();
-    }));
 
     beforeEach(() => {
         component = new Map(0);

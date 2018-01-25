@@ -8,7 +8,7 @@ export class Room {
     location: Coordinate;
     height: number;
     width: number;
-    tiles: Tile[];
+    tiles: Tile[][];
     perimeter: Tile[];
     interior: Tile[];
     walls: Tile[];

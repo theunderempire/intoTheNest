@@ -3,7 +3,7 @@ import {Door} from '../Tile/Objects/Furniture/door';
 import {FurnitureType} from '../Tile/Objects/Furniture/furniture-type';
 import {Tile} from '../Tile/tile';
 import {TileType} from '../Tile/tile-type';
-import {UtilitiesService} from '../utilities.service';
+import {UtilitiesService} from '../Utilities/utilities.service';
 import {Room} from './room';
 
 export class RoomFactory {

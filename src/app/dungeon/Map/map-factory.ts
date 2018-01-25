@@ -4,7 +4,7 @@ import {Coordinate} from './Tile/Coordinate/coordinate';
 import {Map} from './map';
 import {Tile} from './Tile/tile';
 import {TileType} from './Tile/tile-type';
-import {UtilitiesService} from './utilities.service';
+import {UtilitiesService} from './Utilities/utilities.service';
 
 export class MapFactory {
     /**
@@ -20,12 +20,12 @@ export class MapFactory {
     /**
      * The minimum number of rooms a map can have
      */
-    private minRooms: number;
+    minRooms: number;
 
     /**
      * The maximum number of rooms a map can have
      */
-    private maxRooms: number;
+    maxRooms: number;
 
     /**
      * The size of each map
@@ -35,7 +35,12 @@ export class MapFactory {
     /**
      * Creates Maps
      */
-    constructor() {}
+    constructor() {
+        this.roomFactory = new RoomFactory();
+        this.minRooms = 6;
+        this.maxRooms = 9;
+        this.dimension = 40;
+    }
 
     /**
      * Crates a new Map
@@ -43,11 +48,6 @@ export class MapFactory {
      * @return {Map}
      */
     createMap(z) {
-        this.roomFactory = new RoomFactory();
-        this.minRooms = 6;
-        this.maxRooms = 9;
-        this.dimension = 40;
-
         this.map = new Map(z);
         this.map.dimension = this.dimension;
         this.generateBlankMap();
@@ -57,6 +57,7 @@ export class MapFactory {
 
         return this.map;
     }
+
     /**
      * Fills the Map in with BLANK tiles
      */
@@ -86,6 +87,7 @@ export class MapFactory {
         for (let i = 0; i < numRooms && totalCount < 500; i++) {
             location = UtilitiesService.generateRandomCoordinate(this.dimension, this.dimension, this.map.zLevel);
             const room = this.roomFactory.createRoom(location);
+
             if (this.roomFitsOnMap(room) && this.roomDoesNotOverlap(room)) {
                 this.addRoom(room);
             } else {

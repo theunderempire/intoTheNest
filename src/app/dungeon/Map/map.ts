@@ -13,7 +13,7 @@ export class Map {
     /**
      * The tiles for the map
      */
-    tiles: Tile[];
+    tiles: Tile[][];
 
     /**
      * The rooms in the map

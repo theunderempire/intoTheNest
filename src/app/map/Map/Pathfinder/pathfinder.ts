@@ -1,6 +1,6 @@
 import {Map} from '../map';
 import {Tile} from '../Tile/tile';
-import {TileType} from '../Tile/tile-type.enum';
+import {TileType} from '../Tile/tile-type';
 import {VisitMap} from './visit-map';
 
 export class Pathfinder {

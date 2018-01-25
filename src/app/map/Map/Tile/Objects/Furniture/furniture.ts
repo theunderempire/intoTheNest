@@ -1,5 +1,6 @@
+import {Icon} from '../../../icon';
 import {Coordinate} from '../../Coordinate/coordinate';
-import {FurnitureType} from './furniture-type.enum';
+import {FurnitureType} from './furniture-type';
 
 export class Furniture {
     /**
@@ -25,7 +26,7 @@ export class Furniture {
     /**
      * The type of furniture this is
      */
-    type: FurnitureType;
+    type: Icon;
 
     /**
      * A generic piece of furniture on the map
@@ -42,6 +43,14 @@ export class Furniture {
      * @return {string}
      */
     getIcon() {
-        return 'F';
+        return this.type.icon;
+    }
+
+    /**
+     * Returns the color the the icon for this piece of Furniture
+     * @return {string}
+     */
+    getColor() {
+        return this.type.color;
     }
 }

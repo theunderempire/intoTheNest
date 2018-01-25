@@ -1,5 +1,5 @@
 import {Furniture} from './furniture';
-import {FurnitureType} from './furniture-type.enum';
+import {FurnitureType} from './furniture-type';
 
 export class Door extends Furniture {
     /**
@@ -18,7 +18,7 @@ export class Door extends Furniture {
      */
     toggleDoorOpen() {
         this.isPassable = !this.isPassable;
-        this.type = this.getIcon();
+        this.type = this.getType();
     }
 
     /**
@@ -26,6 +26,14 @@ export class Door extends Furniture {
      * @return {FurnitureType.DOOR_OPEN | FurnitureType.DOOR_CLOSED}
      */
     getIcon() {
+        return this.isPassable ? FurnitureType.DOOR_OPEN.icon : FurnitureType.DOOR_CLOSED.icon;
+    }
+
+    /**
+     * Returns the type based on whether the door is open or not
+     * @return {Icon}
+     */
+    getType() {
         return this.isPassable ? FurnitureType.DOOR_OPEN : FurnitureType.DOOR_CLOSED;
     }
 }

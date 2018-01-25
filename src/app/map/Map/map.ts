@@ -34,8 +34,6 @@ export class Map {
         this.tiles = [];
         this.rooms = [];
         this.zLevel = zLevel;
-
-        // this.printMap();
     }
 
     /**
@@ -102,20 +100,5 @@ export class Map {
         }
 
         return interior;
-    }
-
-    /**
-     * Prints the current map
-     * @TODO: Remove this when screen is working
-     */
-    printMap() {
-        for (let y = 0; y < this.dimension; y++) {
-
-            let row = '';
-            for (let x = 0; x < this.dimension; x++) {
-                row += this.tiles[y][x].getIcon() + ' ';
-            }
-            console.log(row);
-        }
     }
 }

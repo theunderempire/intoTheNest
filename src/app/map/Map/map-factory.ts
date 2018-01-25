@@ -3,7 +3,7 @@ import {RoomFactory} from './Room/room-factory';
 import {Coordinate} from './Tile/Coordinate/coordinate';
 import {Map} from './map';
 import {Tile} from './Tile/tile';
-import {TileType} from './Tile/tile-type.enum';
+import {TileType} from './Tile/tile-type';
 import {UtilitiesService} from './utilities.service';
 
 export class MapFactory {
@@ -55,7 +55,6 @@ export class MapFactory {
         this.createHallways();
         this.fillBlankPerimeters();
 
-        this.map.printMap();
         return this.map;
     }
     /**

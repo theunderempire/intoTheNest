@@ -1,21 +1,22 @@
+import {Icon} from '../icon';
 import {Coordinate} from './Coordinate/coordinate';
 import {Furniture} from './Objects/Furniture/furniture';
 import {Item} from './Objects/Item/item';
-import {TileType} from './tile-type.enum';
+import {TileType} from './tile-type';
 
 export class Tile {
     items: Item[];
     furniture: Furniture;
     location: Coordinate;
-    type: TileType;
+    type: Icon;
     previous: Tile;
 
     /**
      * A single location on the map and its contents and type
      * @param {Coordinate} location
-     * @param {TileType} type
+     * @param {Icon} type
      */
-    constructor(location: Coordinate, type: TileType) {
+    constructor(location: Coordinate, type: Icon) {
         this.location = location;
         this.type = type;
         this.furniture = null;
@@ -28,7 +29,15 @@ export class Tile {
      * @return {string | TileType.type}
      */
     getIcon() {
-        return this.furniture && this.furniture.getIcon() ? this.furniture.getIcon() : this.type;
+        return this.furniture && this.furniture.getIcon() ? this.furniture.getIcon() : this.type.icon;
+    }
+
+    /**
+     * Returns the color for the icon for the Tile
+     * @return {string}
+     */
+    getColor() {
+        return this.furniture && this.furniture.getColor() ? this.furniture.getColor() : this.type.color;
     }
 
     /**

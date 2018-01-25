@@ -37,19 +37,4 @@ export class Room {
         // console.log('index', this.interior.indexOf(tile));
         return this.interior.includes(tile);
     }
-
-    /**
-     * @TODO: Remove this when screen is working
-     * Prints the room do console
-     */
-    printRoom() {
-        for (let y = 0; y < this.height; y++) {
-
-            let row = '';
-            for (let x = 0; x < this.width; x++) {
-                row += this.tiles[y][x].getIcon() + ' ';
-            }
-            console.log(row);
-        }
-    }
 }

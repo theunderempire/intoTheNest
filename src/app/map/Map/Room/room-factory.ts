@@ -1,8 +1,8 @@
 import {Coordinate} from '../Tile/Coordinate/coordinate';
 import {Door} from '../Tile/Objects/Furniture/door';
-import {FurnitureType} from '../Tile/Objects/Furniture/furniture-type.enum';
+import {FurnitureType} from '../Tile/Objects/Furniture/furniture-type';
 import {Tile} from '../Tile/tile';
-import {TileType} from '../Tile/tile-type.enum';
+import {TileType} from '../Tile/tile-type';
 import {UtilitiesService} from '../utilities.service';
 import {Room} from './room';
 

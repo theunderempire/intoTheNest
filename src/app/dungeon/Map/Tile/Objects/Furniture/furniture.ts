@@ -1,4 +1,4 @@
-import {Icon} from '../../../icon';
+import {Icon} from '../../icon';
 import {Coordinate} from '../../Coordinate/coordinate';
 import {FurnitureType} from './furniture-type';
 

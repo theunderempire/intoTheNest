@@ -26,9 +26,9 @@ export class DungeonComponent implements OnInit {
     /**
      * Displays all the player can see that happens on the map
      */
-    constructor() {
+    constructor(mapFactory: MapFactory) {
         this.maps = [];
-        this.mapFactory = new MapFactory();
+        this.mapFactory = mapFactory;
     }
 
     ngOnInit() {

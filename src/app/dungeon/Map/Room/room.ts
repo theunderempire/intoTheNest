@@ -33,8 +33,6 @@ export class Room {
      * @return {any}
      */
     isInteriorTile(tile: Tile) {
-        // console.log('INCLUDES', this.interior.includes(tile));
-        // console.log('index', this.interior.indexOf(tile));
         return this.interior.includes(tile);
     }
 }

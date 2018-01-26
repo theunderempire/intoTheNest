@@ -1,5 +1,5 @@
 
-import {Door} from './Objects/Furniture/door';
+import {Door} from './Objects/Furniture/Door/door';
 import {FurnitureType} from './Objects/Furniture/furniture-type';
 import {Item} from './Objects/Item/item';
 import {Tile} from './tile';

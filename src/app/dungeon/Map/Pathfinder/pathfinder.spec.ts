@@ -1,5 +1,5 @@
 import {TestData} from '../test-data';
-import {Door} from '../Tile/Objects/Furniture/door';
+import {Door} from '../Tile/Objects/Furniture/Door/door';
 import {TileType} from '../Tile/tile-type';
 import {Pathfinder} from './pathfinder';
 import {VisitMap} from './visit-map';

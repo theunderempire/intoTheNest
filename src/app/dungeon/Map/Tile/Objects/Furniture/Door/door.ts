@@ -1,5 +1,5 @@
-import {Furniture} from './furniture';
-import {FurnitureType} from './furniture-type';
+import {Furniture} from '../furniture';
+import {FurnitureType} from '../furniture-type';
 
 export class Door extends Furniture {
     /**

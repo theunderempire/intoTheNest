@@ -1,5 +1,5 @@
 import {Coordinate} from '../Tile/Coordinate/coordinate';
-import {Door} from '../Tile/Objects/Furniture/door';
+import {Door} from '../Tile/Objects/Furniture/Door/door';
 import {Tile} from '../Tile/tile';
 import {TileType} from '../Tile/tile-type';
 import {UtilitiesService} from '../Utilities/utilities.service';

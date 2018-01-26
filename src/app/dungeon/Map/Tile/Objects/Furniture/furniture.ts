@@ -19,6 +19,11 @@ export class Furniture {
     canInteract: boolean;
 
     /**
+     * What happens if you interact with the object
+     */
+    interactAction: any;
+
+    /**
      * If object can be inspected
      */
     isInspectable: boolean;
@@ -52,5 +57,14 @@ export class Furniture {
      */
     getColor() {
         return this.type.color;
+    }
+
+    /**
+     * Interacting with the object
+     */
+    interact() {
+        if (this.canInteract && this.interactAction) {
+            this.interactAction();
+        }
     }
 }

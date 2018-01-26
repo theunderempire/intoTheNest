@@ -11,6 +11,7 @@ export class Door extends Furniture {
         this.isPassable = false;
         this.isInspectable = true;
         this.type = FurnitureType.DOOR_CLOSED;
+        this.interactAction = this.toggleDoorOpen();
     }
 
     /**

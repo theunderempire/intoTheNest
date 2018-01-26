@@ -33,6 +33,11 @@ export class MapFactory {
     dimension: number;
 
     /**
+     * Common utilities
+     */
+    utilitiesService: UtilitiesService;
+
+    /**
      * Creates Maps
      */
     constructor() {
@@ -40,6 +45,7 @@ export class MapFactory {
         this.minRooms = 6;
         this.maxRooms = 9;
         this.dimension = 40;
+        this.utilitiesService = new UtilitiesService();
     }
 
     /**
@@ -164,7 +170,7 @@ export class MapFactory {
                 let endLocation = randomDoor.location;
                 start = this.map.tiles[startLocation.y][startLocation.x];
                 end = this.map.tiles[endLocation.y][endLocation.x];
-                paths.push(UtilitiesService.findPath(start, end, this.map));
+                paths.push(this.utilitiesService.findPath(start, end, this.map));
                 otherDoors.splice(otherDoors.indexOf(randomDoor), 1);
             }
         }

@@ -6,11 +6,14 @@ import {Tile} from '../Tile/tile';
 
 @Injectable()
 export class UtilitiesService {
+    pathFinder: Pathfinder;
 
     /**
      * Static Class with generic utilities used throughout
      */
-    constructor() {}
+    constructor() {
+        this.pathFinder = new Pathfinder();
+    }
 
     /**
      * Returns a random integer between min and max
@@ -43,7 +46,7 @@ export class UtilitiesService {
      * @param {Tile} tile2
      * @param {Map} map
      */
-    static findPath(tile1: Tile, tile2: Tile, map: Map) {
-        return new Pathfinder().findPath(tile1, tile2, map);
+    findPath(tile1: Tile, tile2: Tile, map: Map) {
+        return  this.pathFinder.findPath(tile1, tile2, map);
     }
 }

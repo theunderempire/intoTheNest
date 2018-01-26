@@ -7,7 +7,7 @@ import {Coordinate} from './Coordinate/coordinate';
 import {TileType} from './tile-type';
 import createSpyObj = jasmine.createSpyObj;
 
-fdescribe('Tile', () => {
+describe('Tile', () => {
     let component: Tile;
 
     beforeEach(() => {

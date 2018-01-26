@@ -35,4 +35,18 @@ export class Room {
     isInteriorTile(tile: Tile) {
         return this.interior.includes(tile);
     }
+
+    // /**
+    //  * Debug method that prints the room to console
+    //  */
+    // printRoom() {
+    //     for (let y = 0; y < this.height; y++) {
+    //
+    //         let row = '';
+    //         for (let x = 0; x < this.width; x++) {
+    //             row += this.tiles[y][x].getIcon() + ' ';
+    //         }
+    //         console.log(row);
+    //     }
+    // }
 }

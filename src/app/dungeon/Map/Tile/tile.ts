@@ -1,6 +1,7 @@
 import {Icon} from './icon';
 import {Coordinate} from './Coordinate/coordinate';
 import {Furniture} from './Objects/Furniture/furniture';
+import {FurnitureType} from './Objects/Furniture/furniture-type';
 import {Item} from './Objects/Item/item';
 import {TileType} from './tile-type';
 
@@ -10,6 +11,16 @@ export class Tile {
     location: Coordinate;
     type: Icon;
     previous: Tile;
+
+    /**
+     * Returns true if this tile has a Door
+     * @return {boolean | boolean}
+     */
+    hasDoor() {
+        return this.furniture ?
+            this.furniture.type === FurnitureType.DOOR_CLOSED || this.furniture.type === FurnitureType.DOOR_OPEN :
+            false;
+    }
 
     /**
      * A single location on the map and its contents and type

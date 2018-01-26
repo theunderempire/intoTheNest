@@ -138,8 +138,6 @@ export class MapFactory {
      * @param {Room} room
      */
     addTiles(room: Room) {
-        const tiles = room.tiles;
-
         for (let y = 0; y < room.height; y++) {
             for (let x = 0; x < room.width; x++) {
                 this.map.tiles[room.location.y + y][room.location.x + x] = room.tiles[y][x];
@@ -157,15 +155,8 @@ export class MapFactory {
         let otherDoors;
 
         for (let room of this.map.rooms) {
-
-            otherRooms = this.map.rooms.filter(selRoom => {
-                return selRoom !== room;
-            });
-
-            otherDoors = [];
-            for (let otherRoom of otherRooms) {
-                otherDoors = otherDoors.concat(otherRoom.doors);
-            }
+            otherRooms = this.getOtherRooms(room);
+            otherDoors = this.getAllDoors(otherRooms);
 
             for (let door of room.doors) {
                 let randomDoor = otherDoors[UtilitiesService.generateRandomNumber(0, otherDoors.length - 1)];
@@ -181,6 +172,32 @@ export class MapFactory {
         for (let path of paths) {
             this.createHallway(path);
         }
+    }
+
+    /**
+     * Returns all rooms on the map that are not the room passed in
+     * @param {Room} room
+     * @return {Room[]}
+     */
+    getOtherRooms(room: Room) {
+        return this.map.rooms.filter(mapRoom => {
+            return mapRoom !== room;
+        });
+    }
+
+    /**
+     * Returns all the doors from the list of rooms passed
+     * @param {Room[]} rooms
+     * @return {any[]}
+     */
+    getAllDoors(rooms: Room[]) {
+        let otherDoors = [];
+
+        for (let room of rooms) {
+            otherDoors = otherDoors.concat(room.doors);
+        }
+
+        return otherDoors;
     }
 
     /**

@@ -1,6 +1,5 @@
 import {Coordinate} from '../Tile/Coordinate/coordinate';
 import {Door} from '../Tile/Objects/Furniture/door';
-import {FurnitureType} from '../Tile/Objects/Furniture/furniture-type';
 import {Tile} from '../Tile/tile';
 import {TileType} from '../Tile/tile-type';
 import {UtilitiesService} from '../Utilities/utilities.service';
@@ -33,17 +32,6 @@ export class RoomFactory {
     maxDoors: number;
 
     /**
-     * Returns true if the passed tile is a door
-     * @param {Tile} tile
-     * @return {boolean}
-     */
-    static isDoor(tile: Tile) {
-        return tile.furniture ?
-            tile.furniture.type === FurnitureType.DOOR_CLOSED || tile.furniture.type === FurnitureType.DOOR_OPEN :
-            false;
-    }
-
-    /**
      * A single Room
      */
     constructor() {
@@ -62,6 +50,7 @@ export class RoomFactory {
         this.room = new Room(location);
         this.setDimensions();
         this.buildTiles();
+        this.indexTiles();
 
         return this.room;
     }
@@ -75,13 +64,12 @@ export class RoomFactory {
     }
 
     /**
-     * Builds the room tiles
+     * Builds all the tiles for the room
      */
     buildTiles() {
         this.generateBlankRoom();
         this.setWalls();
         this.setDoors();
-        this.indexTiles();
     }
 
     /**
@@ -165,8 +153,8 @@ export class RoomFactory {
         let attemptCount = 0;
 
         while((this.isCornerTile(randomDoorTile) ||
-                RoomFactory.isDoor(randomDoorTile) ||
-                this.isDoorAdjacent(randomDoorTile)) && attemptCount < 500) {
+                randomDoorTile.hasDoor() ||
+                this.isDoorAdjacent(randomDoorTile)) && attemptCount <= 500) {
             randomDoorTile = this.getRandomWallTile();
             attemptCount++;
         }
@@ -189,19 +177,19 @@ export class RoomFactory {
         const localLocation = tile.location.subtract2D(this.room.location);
 
         if (localLocation.x - 1 >= 0) {
-            doorAdjacent = RoomFactory.isDoor(this.room.tiles[localLocation.y][localLocation.x - 1]);
+            doorAdjacent = this.room.tiles[localLocation.y][localLocation.x - 1].hasDoor();
         }
 
         if (localLocation.x + 1 <= this.room.width - 1) {
-            doorAdjacent = RoomFactory.isDoor(this.room.tiles[localLocation.y][localLocation.x + 1]) || doorAdjacent;
+            doorAdjacent = this.room.tiles[localLocation.y][localLocation.x + 1].hasDoor() || doorAdjacent;
         }
 
         if (localLocation.y - 1 >= 0) {
-            doorAdjacent = RoomFactory.isDoor(this.room.tiles[localLocation.y - 1][localLocation.x]) || doorAdjacent;
+            doorAdjacent = this.room.tiles[localLocation.y - 1][localLocation.x].hasDoor() || doorAdjacent;
         }
 
         if (localLocation.y + 1 <= this.room.height - 1) {
-            doorAdjacent = RoomFactory.isDoor(this.room.tiles[localLocation.y + 1][localLocation.x]) || doorAdjacent;
+            doorAdjacent = this.room.tiles[localLocation.y + 1][localLocation.x].hasDoor() || doorAdjacent;
         }
 
         return doorAdjacent;

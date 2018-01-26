@@ -101,4 +101,18 @@ export class Map {
 
         return interior;
     }
+
+    // /**
+    //  * DEBUG method that prints the current map
+    //  */
+    // printMap() {
+    //     for (let y = 0; y < this.dimension; y++) {
+    //
+    //         let row = '';
+    //         for (let x = 0; x < this.dimension; x++) {
+    //             row += this.tiles[y][x].getIcon() + ' ';
+    //         }
+    //         console.log(row);
+    //     }
+    // }
 }

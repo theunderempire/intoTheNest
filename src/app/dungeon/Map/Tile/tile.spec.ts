@@ -30,6 +30,8 @@ describe('Tile', () => {
         expect(component.hasDoor()).toBe(false);
         component.furniture = new Door();
         expect(component.hasDoor()).toBe(true);
+        component.furniture.type = FurnitureType.DOOR_OPEN;
+        expect(component.hasDoor()).toBe(true);
     });
 
     it('getIcon', () => {

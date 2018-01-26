@@ -1,5 +1,5 @@
 export class VisitMap {
-    map: boolean[];
+    map: boolean[][];
 
     /**
      * Creates a VisitMap to track visited tiles
@@ -19,10 +19,21 @@ export class VisitMap {
         }
     }
 
+    /**
+     * Sets the value at map[y][x] to true
+     * @param {number} x
+     * @param {number} y
+     */
     markMap(x: number, y: number) {
         this.map[y][x] = true;
     }
 
+    /**
+     * Returns the value at map[y][x]
+     * @param {number} x
+     * @param {number} y
+     * @return {boolean}
+     */
     isMarkedAt(x: number, y: number) {
         return this.map[y][x];
     }

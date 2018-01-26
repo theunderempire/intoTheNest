@@ -4,18 +4,39 @@ import {TileType} from '../Tile/tile-type';
 import {VisitMap} from './visit-map';
 
 export class Pathfinder {
+    /**
+     * The start Tile for the path
+     */
     start: Tile;
 
+    /**
+     * The end Tile for the path
+     */
     end: Tile;
 
+    /**
+     * The map to find the path on
+     */
     map: Map;
 
+    /**
+     * The queue of tiles to search
+     */
     queue: Tile[];
 
+    /**
+     * The map that keeps track of which tiles we've already searched
+     */
     visitMap: VisitMap;
 
+    /**
+     * The array of tiles in the found path
+     */
     path: Tile[];
 
+    /**
+     * Finds a path from start to end
+     */
     constructor() {
         this.queue = [];
     }
@@ -107,10 +128,11 @@ export class Pathfinder {
     reset() {
         this.resetTiles();
         this.queue = [];
-        this.start = null;
-        this.end = null;
-        this.map = null;
-        this.visitMap = null;
+        delete this.start;
+        delete this.end;
+        delete this.map;
+        delete this.visitMap;
+        delete this.path;
     }
 
     resetTiles() {
